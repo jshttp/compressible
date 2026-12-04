@@ -13,15 +13,21 @@
  * @private
  */
 
-var db = require('mime-db')
+var data = require('./lib/types.json')
+var fallback = require('./lib/fallback')
 
 /**
  * Module variables.
  * @private
  */
 
-var COMPRESSIBLE_TYPE_REGEXP = /^text\/|\+(?:json|text|xml)$/i
 var EXTRACT_TYPE_REGEXP = /^\s*([^;\s]*)(?:;|\s|$)/
+
+var types = Object.create(null)
+
+Object.keys(data).forEach(function (mime) {
+  types[mime] = data[mime]
+})
 
 /**
  * Module exports.
@@ -45,9 +51,8 @@ function compressible (type) {
   if (!match) return undefined
 
   var mime = match[1].toLowerCase()
-  var data = db[mime]
+  var flag = types[mime]
+  if (flag !== undefined) return flag
 
-  return typeof data !== 'undefined' && typeof data.compressible !== 'undefined'
-    ? data.compressible
-    : COMPRESSIBLE_TYPE_REGEXP.test(mime) || undefined
+  return fallback(mime)
 }

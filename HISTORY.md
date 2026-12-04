@@ -1,7 +1,8 @@
 unreleased
 ==========
 
-  * deps: mime-db@'>= 1.54.0 < 2'
+  * Bundle a compact compressibility table generated from `mime-db` 1.54.0
+  * Treat unknown media types ending in `+zip` as non-compressible
 
 2.0.18 / 2020-01-05
 ===================
