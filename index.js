@@ -52,7 +52,9 @@ function compressible (type) {
 
   var mime = match[1].toLowerCase()
   var flag = types[mime]
-  if (flag !== undefined) return flag
+
+  // Node.js 0.8 can return null for __proto__ on a null-prototype object.
+  if (typeof flag === 'boolean') return flag
 
   return fallback(mime)
 }
