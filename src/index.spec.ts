@@ -13,7 +13,7 @@ describe("database lookups", () => {
   });
 
   it("bundles only flags that appear in the database", () => {
-    for (const [type, flag] of Object.entries(types)) {
+    for (const [type, flag] of types) {
       assert.strictEqual(flag, db[type]?.compressible, type);
     }
   });
