@@ -19,5 +19,5 @@ const parseOptions: ParseOptions = { parameters: false };
  */
 export function compressible(type: string): boolean {
   const { type: mime } = parse(type, parseOptions);
-  return types[mime] ?? fallback(mime);
+  return types.get(mime) ?? fallback(mime);
 }
