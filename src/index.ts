@@ -6,10 +6,11 @@
  * MIT Licensed
  */
 
+import { parse } from "content-type";
 import { fallback } from "./fallback.js";
 import { types } from "./types.js";
 
-const EXTRACT_TYPE_REGEXP = /^\s*([^;\s]*)(?:;|\s|$)/;
+const parseOptions = { parameters: false };
 
 /**
  * Checks if a type is compressible.
@@ -17,12 +18,7 @@ const EXTRACT_TYPE_REGEXP = /^\s*([^;\s]*)(?:;|\s|$)/;
  * Returns `true` if compressible, `false` if non-compressible or the input
  * is not a string, or `undefined` if indeterminate.
  */
-export function compressible(type?: unknown): boolean | undefined {
-  if (typeof type !== "string") return false;
-
-  const match = EXTRACT_TYPE_REGEXP.exec(type);
-  if (!match) return undefined;
-
-  const mime = match[1].toLowerCase();
+export function compressible(type: string): boolean | undefined {
+  const { type: mime } = parse(type, parseOptions);
   return types[mime] ?? fallback(mime);
 }
