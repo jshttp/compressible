@@ -6,19 +6,18 @@
  * MIT Licensed
  */
 
-import { parse } from "content-type";
+import { parse, ParseOptions } from "content-type";
 import { fallback } from "./fallback.js";
 import { types } from "./types.js";
 
-const parseOptions = { parameters: false };
+const parseOptions: ParseOptions = { parameters: false };
 
 /**
  * Checks if a type is compressible.
  *
- * Returns `true` if compressible, `false` if non-compressible or the input
- * is not a string, or `undefined` if indeterminate.
+ * Returns `true` if compressible and `false` otherwise.
  */
-export function compressible(type: string): boolean | undefined {
+export function compressible(type: string): boolean {
   const { type: mime } = parse(type, parseOptions);
   return types[mime] ?? fallback(mime);
 }

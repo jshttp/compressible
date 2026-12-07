@@ -19,7 +19,7 @@ describe("database lookups", () => {
   });
 
   it.each(["__proto__", "constructor"])("treats %s as unknown", (type) => {
-    assert.strictEqual(compressible(type), undefined);
+    assert.strictEqual(compressible(type), false);
   });
 });
 
@@ -29,25 +29,25 @@ describe("type extraction and fallback", () => {
     ["text/html", true],
     ["text/plain", true],
     ["text/jade", true],
-    ["something/text", undefined],
+    ["something/text", false],
     ["something/frog+TEXT", true],
-    ["type/json;askjkl+json", undefined],
+    ["type/json;askjkl+json", false],
     ["type/+json", true],
     ['data/beans+xml ; charset="utf-8"', true],
     ["can/worms+xml;blaaaah", true],
-    ["data/xml", undefined],
-    ["asdf/nope", undefined],
-    ["cats", undefined],
+    ["data/xml", false],
+    ["asdf/nope", false],
+    ["cats", false],
     ["TEXT/HTML", true],
     ['TEXT/plain; charset="utf-8"', true],
     ['application/json ; charset="utf-8"', true],
     ["\tapplication/json\t; charset=utf-8", true],
-    ["application/json\n", undefined],
+    ["application/json\n", false],
     ["unrelated junk+json", true],
     ["application/epub+zip", false],
     [" APPLICATION/X-UNKNOWN+ZIP ; parameter=value", false],
     ["application/x-unknown+zip+json", true],
-    ["application/x-unknown; parameter=+zip", undefined],
+    ["application/x-unknown; parameter=+zip", false],
     ["text/x-unknown+zip", true],
   ])("classifies %s as %s", (type, expected) => {
     assert.strictEqual(compressible(type), expected);
