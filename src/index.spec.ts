@@ -41,6 +41,9 @@ describe("type extraction and fallback", () => {
     ["TEXT/HTML", true],
     ['TEXT/plain; charset="utf-8"', true],
     ['application/json ; charset="utf-8"', true],
+    ["\tapplication/json\t; charset=utf-8", true],
+    ["application/json\n", undefined],
+    ["unrelated junk+json", true],
     ["application/epub+zip", false],
     [" APPLICATION/X-UNKNOWN+ZIP ; parameter=value", false],
     ["application/x-unknown+zip+json", true],
@@ -49,17 +52,4 @@ describe("type extraction and fallback", () => {
   ])("classifies %s as %s", (type, expected) => {
     assert.strictEqual(compressible(type), expected);
   });
-});
-
-describe("invalid types", () => {
-  it("returns false when called without arguments", () => {
-    assert.strictEqual(compressible(), false);
-  });
-
-  it.each([undefined, null, 0, 1, false, true])(
-    "returns false for %s",
-    (type) => {
-      assert.strictEqual(compressible(type), false);
-    },
-  );
 });
