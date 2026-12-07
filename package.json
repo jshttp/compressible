@@ -1,6 +1,6 @@
 {
   "name": "compressible",
-  "version": "2.0.18",
+  "version": "3.0.0",
   "description": "Compressible Content-Type / mime checking",
   "keywords": [
     "compress",
