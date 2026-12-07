@@ -1,45 +1,67 @@
 {
   "name": "compressible",
-  "description": "Compressible Content-Type / mime checking",
   "version": "2.0.18",
-  "contributors": [
-    "Douglas Christopher Wilson <doug@somethingdoug.com>",
-    "Jonathan Ong <me@jongleberry.com> (http://jongleberry.com)",
-    "Jeremiah Senkpiel <fishrock123@rocketmail.com> (https://searchbeam.jit.su)"
-  ],
-  "license": "MIT",
-  "repository": "jshttp/compressible",
+  "description": "Compressible Content-Type / mime checking",
   "keywords": [
     "compress",
     "gzip",
     "mime",
     "content-type"
   ],
-  "devDependencies": {
-    "eslint": "7.32.0",
-    "eslint-config-standard": "14.1.1",
-    "eslint-plugin-import": "2.31.0",
-    "eslint-plugin-markdown": "2.2.1",
-    "eslint-plugin-node": "11.1.0",
-    "eslint-plugin-promise": "5.2.0",
-    "eslint-plugin-standard": "4.1.0",
-    "mime-db": "1.54.0",
-    "mocha": "9.2.2",
-    "nyc": "15.1.0"
-  },
-  "engines": {
-    "node": ">= 0.6"
-  },
+  "repository": "jshttp/compressible",
+  "license": "MIT",
+  "contributors": [
+    "Douglas Christopher Wilson <doug@somethingdoug.com>",
+    "Jonathan Ong <me@jongleberry.com> (http://jongleberry.com)",
+    "Jeremiah Senkpiel <fishrock123@rocketmail.com> (https://searchbeam.jit.su)"
+  ],
+  "type": "module",
+  "exports": "./dist/index.js",
+  "main": "./dist/index.js",
+  "typings": "./dist/index.d.ts",
   "files": [
-    "index.js",
-    "lib/"
+    "dist/"
   ],
   "scripts": {
-    "build": "node scripts/build-types.js",
-    "lint": "eslint .",
-    "test": "mocha --reporter spec --bail --check-leaks test/",
-    "test-ci": "nyc --reporter=lcovonly --reporter=text npm test",
-    "test-cov": "nyc --reporter=html --reporter=text npm test",
-    "version": "node scripts/version-history.js && git add HISTORY.md"
+    "build": "ts-scripts build",
+    "build:types": "node --import tsx scripts/build-types.ts",
+    "format": "ts-scripts format",
+    "prepare": "ts-scripts install && npm run build",
+    "size": "size-limit",
+    "specs": "ts-scripts specs",
+    "test": "ts-scripts test && npm run size"
+  },
+  "devDependencies": {
+    "@borderless/ts-scripts": "^0.15.0",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@types/mime-db": "^1.43.6",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "mime-db": "1.54.0",
+    "size-limit": "^14.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "size-limit": [
+    {
+      "path": "dist/index.js",
+      "limit": "1.5 kB"
+    }
+  ],
+  "ts-scripts": {
+    "src": [
+      "src",
+      "scripts"
+    ],
+    "dist": [
+      "dist"
+    ],
+    "project": [
+      "tsconfig.build.json"
+    ]
   }
 }
