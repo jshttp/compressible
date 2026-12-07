@@ -47,12 +47,12 @@ After updating the pinned `mime-db` development dependency, run `npm run build:t
 
 [MIT](LICENSE)
 
-[ci-image]: https://badgen.net/github/checks/jshttp/compressible/master?label=ci
+[ci-image]: https://img.shields.io/github/actions/workflow/status/jshttp/compressible/ci.yml?branch=master
 [ci-url]: https://github.com/jshttp/compressible/actions?query=workflow%3ACI
-[codecov-image]: https://codecov.io/gh/jshttp/compressible/branch/master/graph/badge.svg
+[codecov-image]: https://img.shields.io/codecov/c/gh/jshttp/compressible
 [codecov-url]: https://codecov.io/gh/jshttp/compressible
-[node-version-image]: https://badgen.net/npm/node/compressible
+[node-version-image]: https://img.shields.io/node/v/compressible
 [node-version-url]: https://nodejs.org/en/download
-[npm-downloads-image]: https://badgen.net/npm/dm/compressible
+[npm-downloads-image]: https://img.shields.io/npm/dm/compressible
 [npm-url]: https://npmjs.org/package/compressible
-[npm-version-image]: https://badgen.net/npm/v/compressible
+[npm-version-image]: https://img.shields.io/npm/v/compressible
